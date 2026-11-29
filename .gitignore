@@ -1,0 +1,7 @@
+
+/build/
+*.exe
+*.o
+security.conf
+snmp.conf
+/evidence/node001/
