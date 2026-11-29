@@ -1,0 +1,31 @@
+name: Ritual Mythos AgentX Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libsnmp-dev
+
+      - name: Compile AgentX
+        run: make
+
+      - name: Inspect executable
+        run: file build/ritual-agentx
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ritual-agentx-linux
+          path: build/ritual-agentx
